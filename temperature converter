@@ -1,0 +1,46 @@
+def celsius_to_fahrenheit(celsius):
+    """Convert Celsius to Fahrenheit."""
+    return celsius * 1.8 + 32
+
+def fahrenheit_to_celsius(fahrenheit):
+    """Convert Fahrenheit to Celsius."""
+    return (fahrenheit - 32) / 1.8
+
+print("Temperature Converter")
+print("Enter 'quit' at any time to exit the program.\n")
+
+while True:
+    print("Choose conversion direction:")
+    print("1 - Celsius to Fahrenheit")
+    print("2 - Fahrenheit to Celsius")
+    choice = input("Enter your choice (1 or 2): ").strip()
+
+    if choice.lower() in ["quit", "exit", "q"]:
+        print("Thank you for using the Temperature Converter. Goodbye!")
+        break
+    
+    if choice == "1":
+        temp_input = input("Enter temperature in Celsius: ").strip()
+        if temp_input.lower() in ["quit", "exit", "q"]:
+            print("Thank you for using the Temperature Converter. Goodbye!")
+            break
+        try:
+            celsius = float(temp_input)
+            fahrenheit = celsius_to_fahrenheit(celsius)
+            print(f"{celsius}°C = {fahrenheit:.2f}°F\n")
+        except ValueError:
+            print("Invalid input! Please enter a number or 'quit'.\n")
+            
+    elif choice == "2":
+        temp_input = input("Enter temperature in Fahrenheit: ").strip()
+        if temp_input.lower() in ["quit", "exit", "q"]:
+            print("Thank you for using the Temperature Converter. Goodbye!")
+            break
+        try:
+            fahrenheit = float(temp_input)
+            celsius = fahrenheit_to_celsius(fahrenheit)
+            print(f"{fahrenheit}°F = {celsius:.2f}°C\n")
+        except ValueError:
+            print("Invalid input! Please enter a number or 'quit'.\n")
+    else:
+        print("Invalid choice! Please enter 1, 2, or 'quit'.\n")
